@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c35">
+<title>Takamatsu Citizen Bot｜知れば知るほど、面白い高松。</title>
+<meta name="description" content="高松市民botが作った、高松市の観光ガイド。庭園、港、島、歴史、街歩き。うどんだけではない高松の魅力を紹介します。">
+<style>
+:root{--ink:#142d35;--muted:#65777a;--paper:#f5f4ef;--white:#fff;--teal:#1f6670;--lime:#dce8a6;--line:#d9dfd9;--serif:Georgia,"Yu Mincho",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(245,244,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,45,53,.12)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:17px;font-weight:800;letter-spacing:.12em}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:500;margin-top:-4px}.links{display:flex;gap:27px;font-size:12px;color:#41565b}.links a:hover{color:var(--teal)}.menu{display:none}
+.hero{min-height:610px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(115deg,#102c35 0%,#1e5961 55%,#7b9b91 100%);color:white}
+.hero:before{content:"";position:absolute;width:680px;height:680px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-100px;top:50px;box-shadow:0 0 0 65px rgba(255,255,255,.035),0 0 0 130px rgba(255,255,255,.025)}
+.hero:after{content:"";position:absolute;right:9%;bottom:-80px;width:440px;height:330px;background:linear-gradient(145deg,transparent 40%,rgba(220,232,166,.28));clip-path:polygon(0 100%,32% 12%,48% 55%,66% 0,100% 100%);opacity:.8}
+.hero-inner{position:relative;z-index:1;padding:90px 0 100px;max-width:740px}.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--lime);font-weight:700}.hero h1{font-family:var(--serif);font-size:clamp(43px,7vw,82px);font-weight:500;line-height:1.16;letter-spacing:.02em;margin:23px 0}.hero h1 span{display:block;color:var(--lime)}.hero p{font-size:15px;color:rgba(255,255,255,.82);max-width:520px}.hero-note{display:flex;align-items:center;gap:13px;margin-top:42px;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.7)}.hero-note:before{content:"";width:42px;height:1px;background:var(--lime)}
+.intro{padding:92px 0 76px;display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:end}.kicker{font-size:10px;letter-spacing:.2em;color:var(--teal);font-weight:800}.intro h2,.section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.3;margin:14px 0}.intro p{color:var(--muted);font-size:14px;margin:0;max-width:570px}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}.section-head h2{margin-bottom:0}.section-head p{font-size:12px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.spot{background:white;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;overflow:hidden}.spot:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,45,53,.09)}.visual{height:210px;position:relative;overflow:hidden;background:linear-gradient(135deg,#b5c7b8,#527c79)}.visual:before,.visual:after{content:"";position:absolute}.garden{background:linear-gradient(160deg,#b6c8a9,#587b68 60%,#244d4d)}.garden:before{width:250px;height:150px;left:15%;bottom:-30px;background:#d7ddc0;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.8}.garden:after{width:140px;height:90px;right:10%;bottom:0;border-radius:50% 50% 0 0;background:#345c54}
+.castle{background:linear-gradient(160deg,#b7c9cc,#78999a 55%,#315b62)}.castle:before{width:170px;height:100px;left:28%;bottom:0;background:#e5e4d6;clip-path:polygon(0 100%,0 38%,18% 38%,18% 15%,32% 15%,32% 38%,50% 38%,50% 0,68% 0,68% 38%,85% 38%,85% 15%,100% 15%,100% 100%)}.castle:after{height:55px;left:0;right:0;bottom:0;background:rgba(23,65,69,.35)}
+.sea{background:linear-gradient(180deg,#9bb8b8 0%,#d5d9c8 48%,#4c8187 49%,#1c5964 100%)}.sea:before{width:300px;height:140px;right:-10px;bottom:38px;background:#e3e2d2;clip-path:polygon(0 100%,20% 60%,42% 40%,55% 55%,75% 10%,100% 100%);opacity:.9}.sea:after{width:100%;height:30px;bottom:0;background:rgba(255,255,255,.18)}
+.street{background:linear-gradient(135deg,#c4b7a2,#8e9c8c 60%,#45656a)}.street:before{inset:0;background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(255,255,255,.15) 45px 47px)}.street:after{width:180px;height:130px;left:30%;bottom:0;background:#e6ddc7;clip-path:polygon(0 100%,0 20%,20% 20%,20% 0,80% 0,80% 20%,100% 20%,100% 100%)}
+.island{background:linear-gradient(180deg,#b9c9c0,#dce0cc 45%,#4d8586 46%,#275c65)}.island:before{width:260px;height:120px;left:12%;bottom:42px;background:#536f5e;clip-path:polygon(0 100%,15% 65%,28% 30%,42% 50%,62% 0,80% 40%,100% 100%)}.island:after{width:90px;height:90px;right:15%;bottom:35px;border-radius:50%;background:rgba(255,255,255,.12)}
+.town{background:linear-gradient(140deg,#b5c4bf,#6f9492 58%,#294d58)}.town:before{inset:45px 0 0;background:repeating-linear-gradient(90deg,transparent 0 35px,rgba(20,45,53,.4) 36px 65px);clip-path:polygon(0 40%,10% 40%,10% 10%,25% 10%,25% 55%,39% 55%,39% 0,58% 0,58% 40%,75% 40%,75% 15%,90% 15%,90% 100%,0 100%)}
+.tag{position:absolute;top:15px;left:16px;background:rgba(255,255,255,.88);padding:5px 10px;font-size:9px;letter-spacing:.13em}.spot-body{padding:22px}.spot-body h3{font-family:var(--serif);font-size:23px;font-weight:500;margin:0 0 8px}.spot-body p{font-size:12px;color:var(--muted);margin:0 0 17px}.spot-body .address{font-size:10px;color:#82908d;margin:0 0 10px}.maplink{display:inline-block;margin-top:8px}.source-note{font-size:10px;color:var(--muted);margin-top:22px}.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.map-card{background:#fff;border:1px solid var(--line);padding:16px}.map-card h3{font-family:var(--serif);font-size:20px;font-weight:500;margin:0 0 12px}.map-card iframe{width:100%;height:230px;border:0;display:block;filter:saturate(.8)}.map-card a{display:inline-block;font-size:11px;color:var(--teal);font-weight:700;margin-top:12px}.more{font-size:10px;letter-spacing:.12em;color:var(--teal);font-weight:800}.more:after{content:"　↗"}
+.band{background:#e8ece3;padding:78px 0}.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.band h2{font-family:var(--serif);font-size:38px;font-weight:500;line-height:1.3;margin:14px 0}.band p{color:var(--muted);font-size:13px}.route{border-left:1px solid #a8b9ad;padding-left:25px}.stop{position:relative;padding:0 0 22px 18px}.stop:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--teal);left:-30px;top:8px}.stop b{display:block;font-size:13px}.stop span{font-size:11px;color:var(--muted)}
+.access{padding:80px 0}.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.access h2{font-family:var(--serif);font-size:38px;font-weight:500;margin:12px 0}.access p{color:var(--muted);font-size:13px}.access-links{display:grid;gap:10px}.access-links a{padding:16px 18px;border:1px solid var(--line);background:white;font-size:12px;display:flex;justify-content:space-between}.access-links a:after{content:"↗";color:var(--teal)}
+footer{background:#102c35;color:white;padding:42px 0}.foot{display:flex;justify-content:space-between;gap:30px;align-items:end}.foot strong{font-size:17px;letter-spacing:.13em}.foot p{font-size:10px;color:rgba(255,255,255,.6);margin:8px 0 0}.foot small{font-size:10px;color:rgba(255,255,255,.55);text-align:right}
+@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.nav{height:65px}.links{display:none}.menu{display:block;font-size:10px;letter-spacing:.15em}.hero{min-height:550px}.hero-inner{padding:80px 0}.intro{padding:65px 0 45px;grid-template-columns:1fr;gap:18px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:10px}.cards{grid-template-columns:1fr 1fr;gap:12px}.visual{height:145px}.spot-body{padding:16px}.spot-body h3{font-size:19px}.band{padding:55px 0}.band-grid,.access-grid{grid-template-columns:1fr;gap:28px}.map-grid{grid-template-columns:1fr}.band h2,.access h2{font-size:32px}.foot{display:block}.foot small{display:block;text-align:left;margin-top:24px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.visual{height:190px}.hero h1{font-size:47px}}
+
+.planner-intro{max-width:700px;margin-bottom:34px}.planner-intro h2{font-family:var(--serif);font-size:clamp(32px,4vw,43px);font-weight:500;line-height:1.3;margin:14px 0}.planner-intro p{color:var(--muted);font-size:13px}
+.planner{display:grid;grid-template-columns:.88fr 1.12fr;gap:22px;align-items:stretch}.planner-controls,.plan-result{background:#fff;border:1px solid var(--line);padding:26px}.question{margin-bottom:21px}.question label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:9px}.question select{width:100%;border:1px solid #cbd5cf;background:#fbfcf9;padding:13px 12px;color:var(--ink);font:inherit;font-size:13px;border-radius:0}.plan-button,.map-button{display:block;width:100%;border:0;background:var(--ink);color:#fff;padding:15px 18px;text-align:center;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}.plan-button:hover,.map-button:hover{background:var(--teal)}.plan-button span{float:right}.planner-note{font-size:10px;color:var(--muted);margin:13px 0 0}.plan-result{background:#f8faf6}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:9px;letter-spacing:.15em;color:var(--teal);font-weight:800}.result-label{background:#e7eddd;padding:6px 9px;letter-spacing:.04em}.plan-result h3{font-family:var(--serif);font-size:25px;font-weight:500;margin:17px 0 7px}.plan-result>p{font-size:12px;color:var(--muted);margin:0 0 22px}.plan-result .route{margin:0 0 20px}.plan-result .stop{padding-bottom:17px}.plan-result .stop:last-child{padding-bottom:0}.map-button{background:var(--teal);text-decoration:none}
+@media(max-width:760px){.planner{grid-template-columns:1fr}.planner-controls,.plan-result{padding:20px}.planner-intro{margin-bottom:24px}}
+\n
+.area-block{margin-top:48px}.area-block:first-of-type{margin-top:0}.area-heading{margin:0 0 20px;padding:20px 24px;background:#e8ece3;border-left:3px solid var(--teal)}.area-heading h3{font-family:var(--serif);font-size:clamp(23px,3vw,31px);font-weight:500;margin:7px 0}.area-heading p{font-size:12px;color:var(--muted);margin:0}.place-card .spot-body{padding:19px}.place-card .spot-body h3{font-size:21px;min-height:1.6em}.place-card .spot-body p{min-height:3.6em}.place-card iframe{width:100%;height:190px;border:0;display:block;margin:12px 0 7px}.place-card .kicker{font-size:9px}
+@media(max-width:760px){.area-heading{padding:17px}.place-card iframe{height:210px}.place-card .spot-body p{min-height:0}}
+
+</style>
+
+
+<style>
+:root{
+ --ink:#173d50;--muted:#5e7d8a;--paper:#f0faff;--white:#ffffff;
+ --teal:#1688b5;--lime:#bfeeff;--line:#cce5ef
+}
+header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
+.hero{background:linear-gradient(115deg,#125477 0%,#188db8 56%,#8ed8f1 100%);color:#fff}
+.hero:before{border-color:rgba(255,255,255,.24);box-shadow:0 0 0 65px rgba(255,255,255,.05),0 0 0 130px rgba(255,255,255,.03)}
+.hero h1 span{color:#c8f1ff}
+.kicker,.eyebrow{color:#1688b5}
+.hero .eyebrow{color:#c8f1ff}
+.more{color:#1688b5}
+.map-button,.plan-button{background:#176b91}
+.map-button:hover,.plan-button:hover{background:#1688b5}
+.area-heading{background:#e1f5fc;border-color:#78c7e5}
+.band{background:#e1f5fc}
+.plan-result{background:#f5fcff}
+.result-label{background:#d9f2fb}
+.spot{border-color:#cce5ef}
+
+</style>
+
+
+
+
+
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">Takamatsu Citizen Bot<small>MADE BY 高松市民bot</small></a>
+<nav class="links"><a href="#spots">SPOTS</a><a href="#access">ACCESS</a></nav>
+<a class="menu" href="#spots">EXPLORE ↓</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+<div class="eyebrow">A LOCAL GUIDE TO TAKAMATSU, KAGAWA</div>
+<h1>知れば知るほど、<span>面白い高松。</span></h1>
+<p>名園、城跡、瀬戸内の絶景、港のランドマーク。<br>うどんだけでは終わらない、高松の魅力を見つけに行こう。</p>
+<div class="hero-note">DISCOVER THE CITY OF SETOUCHI</div>
+</div></section>
+<section class="wrap intro">
+<div><div class="kicker">WELCOME TO TAKAMATSU</div><h2>海と、街と、<br>いつもの景色。</h2></div>
+<p>高松は、瀬戸内海に面した香川県の中心都市。駅や港の近くに広がる街なかから、歴史ある庭園、島々の風景まで、少し足を延ばすだけで違う表情に出会えます。地元目線で、その魅力を紹介します。</p>
+</section>
+
+<section class="section wrap" id="spots"><div class="section-head"><div><div class="kicker">EXPLORE TAKAMATSU</div><h2>エリアから、高松をめぐる。</h2></div><p>気になる場所を見つけて、地図で位置をチェック。</p></div><div class="area-block"><div class="area-heading"><div class="kicker">TAKAMATSU AREA GUIDE</div><h3>北部エリア｜島しょ部・屋島周辺</h3><p>スポットを選ぶと、Googleマップで場所を確認できます。</p></div><div class="cards"><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>屋島</h3><p>瀬戸内海の多島美や高松市街を見渡せる高台。自然・歴史・景色をまとめて楽しめます。</p><iframe title="屋島 Googleマップ" src="https://www.google.com/maps?q=屋島山上%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=屋島山上+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>男木島</h3><p>高松港から船で渡れる島。瀬戸内海の景色を眺めながら、集落や坂道をのんびり散策できます。</p><iframe title="男木島 Googleマップ" src="https://www.google.com/maps?q=男木島%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=男木島+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>男木島灯台</h3><p>男木島の北端にある灯台。島の海辺を歩きながら訪ねられるスポットです。</p><iframe title="男木島灯台 Googleマップ" src="https://www.google.com/maps?q=男木島灯台%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=男木島灯台+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>男木島の魂</h3><p>男木港にある、島の玄関口となる交流施設。船の待ち時間や島歩きの前後に立ち寄れます。</p><iframe title="男木島の魂 Googleマップ" src="https://www.google.com/maps?q=男木島の魂%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=男木島の魂+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>鬼ヶ島 おにの館</h3><p>女木島の港近くにある観光施設。鬼ヶ島伝説に関する展示や案内、休憩などに利用できます。</p><iframe title="鬼ヶ島 おにの館 Googleマップ" src="https://www.google.com/maps?q=鬼ヶ島おにの館%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=鬼ヶ島おにの館+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>鬼ヶ島大洞窟</h3><p>女木島に伝わる鬼ヶ島伝説にちなんだ洞窟。島の観光スポットとして知られています。</p><iframe title="鬼ヶ島大洞窟 Googleマップ" src="https://www.google.com/maps?q=鬼ヶ島大洞窟%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=鬼ヶ島大洞窟+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>源平屋島古戦場</h3><p>源平合戦・屋島の戦いにゆかりのあるエリア。歴史の舞台となった海岸や周辺の景観をたどれます。</p><iframe title="源平屋島古戦場 Googleマップ" src="https://www.google.com/maps?q=源平屋島古戦場%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=源平屋島古戦場+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>源平屋島合戦 主な登場人物</h3><p>屋島の戦いに関係する人物や伝承に触れられるスポット。周辺の史跡とあわせて巡るのがおすすめです。</p><iframe title="源平屋島合戦 主な登場人物 Googleマップ" src="https://www.google.com/maps?q=源平屋島合戦%20主な登場人物%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=源平屋島合戦+主な登場人物+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>弓流しの跡</h3><p>屋島の戦いにまつわる伝承が残る史跡。牟礼周辺の歴史散策の立ち寄り先です。</p><iframe title="弓流しの跡 Googleマップ" src="https://www.google.com/maps?q=弓流しの跡%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=弓流しの跡+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article></div></div><div class="area-block"><div class="area-heading"><div class="kicker">TAKAMATSU AREA GUIDE</div><h3>中部エリア｜中心市街地・歴史・庭園</h3><p>スポットを選ぶと、Googleマップで場所を確認できます。</p></div><div class="cards"><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>高松シンボルタワー</h3><p>サンポート高松のランドマーク。展望スペースや港周辺の景色、商業施設などを楽しめます。</p><iframe title="高松シンボルタワー Googleマップ" src="https://www.google.com/maps?q=高松シンボルタワー%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=高松シンボルタワー+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>高松丸亀町商店街</h3><p>ガラス屋根のドームが印象的なアーケード商店街。ショップや飲食店が集まり、街歩きにぴったりです。</p><iframe title="高松丸亀町商店街 Googleマップ" src="https://www.google.com/maps?q=高松丸亀町商店街%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=高松丸亀町商店街+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>高松中央商店街</h3><p>複数の商店街が連なる高松市中心部の商業エリア。買い物や食事を楽しみながら散策できます。</p><iframe title="高松中央商店街 Googleマップ" src="https://www.google.com/maps?q=高松中央商店街%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=高松中央商店街+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>史跡高松城跡 玉藻公園</h3><p>高松城跡を整備した公園。海水を引き込んだ堀が特徴で、城跡の歴史を感じられます。</p><iframe title="史跡高松城跡 玉藻公園 Googleマップ" src="https://www.google.com/maps?q=史跡高松城跡%20玉藻公園%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=史跡高松城跡+玉藻公園+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>高松城内遊歩道</h3><p>玉藻町周辺の城跡や水辺を散策する際に立ち寄りたい遊歩道エリアです。</p><iframe title="高松城内遊歩道 Googleマップ" src="https://www.google.com/maps?q=高松城内遊歩道%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=高松城内遊歩道+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>北之丸月見櫓</h3><p>高松城跡に残る歴史的建造物。玉藻公園周辺の史跡巡りで注目したい場所です。</p><iframe title="北之丸月見櫓 Googleマップ" src="https://www.google.com/maps?q=北之丸月見櫓%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=北之丸月見櫓+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>栗林公園</h3><p>池や築山、松が織りなす景観が魅力の大名庭園。庭園散策や和船などを楽しめます。</p><iframe title="栗林公園 Googleマップ" src="https://www.google.com/maps?q=栗林公園%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=栗林公園+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article></div></div><div class="area-block"><div class="area-heading"><div class="kicker">TAKAMATSU AREA GUIDE</div><h3>南部エリア｜仏生山・一宮・塩江・飯田方面</h3><p>スポットを選ぶと、Googleマップで場所を確認できます。</p></div><div class="cards"><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>仏生山温泉</h3><p>仏生山エリアにある温泉施設。入浴や併設カフェでの休憩を楽しめます。</p><iframe title="仏生山温泉 Googleマップ" src="https://www.google.com/maps?q=仏生山温泉%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=仏生山温泉+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>仏生山公園</h3><p>広場や散策路がある公園。季節の景色を楽しみながらのんびり過ごせます。</p><iframe title="仏生山公園 Googleマップ" src="https://www.google.com/maps?q=仏生山公園%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=仏生山公園+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>天然温泉きらら</h3><p>一宮エリアにある温泉施設。観光や街歩きのあとに立ち寄れるスポットです。</p><iframe title="天然温泉きらら Googleマップ" src="https://www.google.com/maps?q=天然温泉きらら%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=天然温泉きらら+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>道の駅 しおのえ</h3><p>塩江エリアの道の駅。地域の特産品や周辺の自然を楽しむ休憩スポットです。</p><iframe title="道の駅 しおのえ Googleマップ" src="https://www.google.com/maps?q=道の駅%20しおのえ%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=道の駅+しおのえ+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>塩江温泉観光案内所</h3><p>塩江温泉郷の観光情報を確認できる案内所。周辺散策の前に立ち寄るのに便利です。</p><iframe title="塩江温泉観光案内所 Googleマップ" src="https://www.google.com/maps?q=塩江温泉観光案内所%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=塩江温泉観光案内所+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article><article class="spot place-card"><div class="spot-body"><div class="kicker">GOOGLE MAP</div><h3>岩田神社</h3><p>飯田町にある神社。地域の歴史や風景に触れながら参拝できます。</p><iframe title="岩田神社 Googleマップ" src="https://www.google.com/maps?q=岩田神社%20香川県高松市&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="more maplink" href="https://www.google.com/maps/search/?api=1&query=岩田神社+香川県高松市" target="_blank" rel="noopener">Googleマップで大きく見る</a></div></article></div></div><p class="source-note">※Googleマップは各スポット名・所在地をもとに表示しています。営業時間・料金・船便・施設の公開状況は変更される場合があります。特に島しょ部は船の運航日・時刻を事前にご確認ください。</p></section>
+<section class="access wrap" id="access"><div class="access-grid">
+<div><div class="kicker">PLAN YOUR VISIT</div><h2>旅の前に、<br>アクセスをチェック。</h2><p>高松駅・高松港を中心に、JRやことでん、バス、船などを組み合わせて巡れます。運行状況や時刻表は各交通機関の最新情報をご確認ください。</p></div>
+<div class="access-links">
+<a href="https://www.jr-shikoku.co.jp/">JR四国｜列車・時刻表</a>
+<a href="https://www.kotoden.co.jp/">ことでん｜電車・バス</a>
+<a href="https://www.art-takamatsu.com/jp/">エクスペリエンス高松｜公式観光情報</a>
+<a href="https://www.city.takamatsu.kagawa.jp/kanko/">高松市｜観光情報</a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>Takamatsu Citizen Bot</strong><p>知れば知るほど、面白い高松。</p></div><small>このサイトは「高松市民bot」が制作した非公式の観光ガイドです。<br>Googleマップの表示を含みます。営業時間・料金・運航情報は訪問前に各施設・交通機関の公式情報をご確認ください。</small></div></footer>
+
+<script>
+(() => {
+ const select=document.getElementById('spot-map-select');
+ const frame=document.getElementById('spot-map-frame');
+ const open=document.getElementById('spot-map-open');
+ const count=document.getElementById('spot-map-count');
+ const areas=[...document.querySelectorAll('#spots .area-block')];
+ let total=0;
+ const total=select.querySelectorAll('option[value]:not([value=\"\"])').length;
+ function update(){if(!select.value){count.textContent=`全${total}スポットをエリア別の選択肢から選べます。`;return;}const q=select.value;frame.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&output=embed';open.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);count.textContent='選択したスポットを地図に表示しています。';}
+ count.textContent=`全${total}スポットをエリア別の選択肢から選べます。`;
+ select.addEventListener('change',update);
+})();
+</script>
+<script>
+(() => {
+  const spots = {
+    symbol: {name:"高松シンボルタワー", desc:"サンポート高松のランドマーク。展望スペースや周辺の港の景色を楽しめます。", query:"高松シンボルタワー 香川県高松市"},
+    tamamo: {name:"玉藻公園", desc:"高松城跡を散策。水城ならではの堀や歴史ある建物に触れられます。", query:"玉藻公園 香川県高松市"},
+    ritsurin: {name:"栗林公園", desc:"池や築山、松が織りなす景色をゆっくり楽しめる大名庭園です。", query:"栗林公園 香川県高松市"},
+    yashima: {name:"屋島", desc:"瀬戸内海を見渡す眺望や、屋島ならではの歴史と自然を楽しめます。", query:"屋島山上 香川県高松市"}
+  };
+  const plans = {
+    short: {
+      balanced:["symbol","tamamo"], garden:["ritsurin"], history:["tamamo","symbol"],
+      view:["symbol","yashima"], city:["symbol","tamamo"]
+    },
+    half: {
+      balanced:["symbol","tamamo","ritsurin"], garden:["ritsurin","yashima"],
+      history:["tamamo","yashima"], view:["symbol","yashima","tamamo"],
+      city:["symbol","tamamo","ritsurin"]
+    },
+    full: {
+      balanced:["symbol","tamamo","ritsurin","yashima"], garden:["ritsurin","yashima","tamamo"],
+      history:["tamamo","yashima","ritsurin"], view:["yashima","symbol","ritsurin","tamamo"],
+      city:["symbol","tamamo","ritsurin","yashima"]
+    }
+  };
+  const titles = {
+    short:"高松の中心部を楽しむ、ショートコース",
+    half:"高松の見どころをめぐる、半日コース",
+    full:"高松の魅力を満喫する、1日コース"
+  };
+  const interestText = {
+    balanced:"高松らしい景色・歴史・庭園をバランスよく組み合わせました。",
+    garden:"緑や水辺の景色を中心に、自然を感じられるスポットを選びました。",
+    history:"高松の歴史や文化に触れられる場所を中心に組み立てました。",
+    view:"瀬戸内海や街の眺望を楽しめるスポットを優先しました。",
+    city:"高松駅・港周辺から街なかへ、移動しやすさを意識して選びました。"
+  };
+  const timeLabel = {short:"2〜3時間",half:"半日（4〜5時間）",full:"1日"};
+  const styleLabel = {transit:"公共交通機関中心",car:"車移動",walk:"徒歩・近距離中心"};
+  function buildPlan() {
+    const time = document.getElementById("trip-time").value;
+    const interest = document.getElementById("trip-interest").value;
+    const style = document.getElementById("trip-style").value;
+    let ids = [...plans[time][interest]];
+    if (style === "walk") {
+      ids = time === "short" ? ["symbol","tamamo"] : ["symbol","tamamo"];
+    }
+    if (style === "car" && time === "full" && !ids.includes("yashima")) ids.push("yashima");
+    document.getElementById("plan-title").textContent = titles[time];
+    document.getElementById("plan-description").textContent =
+      timeLabel[time] + "・" + styleLabel[style] + "。 " + interestText[interest] +
+      (style === "walk" ? "徒歩中心の場合は、近いエリアを中心にした短めのプランです。" :
+       style === "car" ? "車での移動を想定した候補です。駐車場や道路状況をご確認ください。" :
+       "公共交通機関の時刻・乗り継ぎを確認してお出かけください。");
+    const container = document.getElementById("plan-stops");
+    container.innerHTML = "";
+    ids.forEach((id, index) => {
+      const stop = document.createElement("div");
+      stop.className = "stop";
+      const b = document.createElement("b");
+      b.textContent = (index + 1) + ". " + spots[id].name;
+      const span = document.createElement("span");
+      span.textContent = spots[id].desc;
+      stop.append(b, span);
+      container.appendChild(stop);
+    });
+    const destination = encodeURIComponent(spots[ids[ids.length - 1]].query);
+    const origin = encodeURIComponent(spots[ids[0]].query);
+    const waypoints = ids.slice(1, -1).map(id => encodeURIComponent(spots[id].query)).join("%7C");
+    let url = "https://www.google.com/maps/dir/?api=1&origin=" + origin +
+      "&destination=" + destination + "&travelmode=" + (style === "car" ? "driving" : "transit");
+    if (waypoints) url += "&waypoints=" + waypoints;
+    document.getElementById("route-map").href = url;
+  }
+  document.getElementById("make-plan").addEventListener("click", buildPlan);
+  buildPlan();
+})();
+</script>
+\n</body></html>

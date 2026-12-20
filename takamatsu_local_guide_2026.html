@@ -101,7 +101,8 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#">Takamatsu Local Guide<small>高松ローカルガイド</small></a>
-<nav class="links"><a href="#spots">SPOTS</a><a href="#restaurants">GOURMET</a><a href="#access">ACCESS</a></nav>
+<nav class="links"><a href="#spots">SPOTS</a><a href="#restaurants">GOURMET</a>
+<a href="#trip-tools">料金計算・経路案内</a><a href="#access">ACCESS</a></nav>
 <a class="menu" href="#spots">EXPLORE ↓</a>
 </div></header>
 <main>
@@ -153,6 +154,94 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
     <p class="map-caption">Googleマップをこのページ内で操作できます。</p>
   </div>
 </section>
+
+
+<section class="trip-tools wrap" id="trip-tools">
+  <div class="section-head">
+    <div><div class="kicker">TRIP PLANNER</div><h2>旅の料金計算・経路案内</h2></div>
+    <p>予算を計算して、Googleマップで移動ルートを確認。</p>
+  </div>
+  <div class="trip-tool-grid">
+    <div class="trip-tool-card">
+      <div class="kicker">BUDGET CALCULATOR</div>
+      <h3>観光予算を計算</h3>
+      <p class="trip-help">交通費・入場料・食事代・その他の金額を入力すると、合計を自動計算します。</p>
+      <div class="trip-fields">
+        <label>交通費（円）<input type="number" min="0" step="1" id="budget-transport" value="0"></label>
+        <label>入場料・施設利用料（円）<input type="number" min="0" step="1" id="budget-admission" value="0"></label>
+        <label>食事・飲み物代（円）<input type="number" min="0" step="1" id="budget-food" value="0"></label>
+        <label>その他（円）<input type="number" min="0" step="1" id="budget-other" value="0"></label>
+      </div>
+      <div class="budget-total"><span>合計金額</span><strong id="budget-total">¥0</strong></div>
+      <button type="button" class="trip-reset" id="budget-reset">金額をリセット</button>
+    </div>
+    <div class="trip-tool-card">
+      <div class="kicker">GOOGLE MAPS ROUTE</div>
+      <h3>Googleマップで経路案内</h3>
+      <p class="trip-help">出発地と目的地を入力して、Googleマップでルートを開けます。</p>
+      <div class="trip-fields">
+        <label>出発地<input type="text" id="route-origin" placeholder="例：高松駅"></label>
+        <label>目的地<input type="text" id="route-destination" placeholder="例：栗林公園"></label>
+        <label>移動手段
+          <select id="route-mode">
+            <option value="transit">電車・バス</option>
+            <option value="driving">車</option>
+            <option value="walking">徒歩</option>
+            <option value="bicycling">自転車</option>
+          </select>
+        </label>
+      </div>
+      <a class="route-open" id="route-open" href="https://www.google.com/maps" target="_blank" rel="noopener">Googleマップで経路を見る ↗</a>
+      <p class="trip-help">※時刻・運賃・運行状況はGoogleマップおよび各交通機関で確認してください。</p>
+    </div>
+  </div>
+</section>
+<style>
+.trip-tools{padding:64px 0}
+.trip-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.trip-tool-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 28px rgba(20,45,53,.05)}
+.trip-tool-card h3{font-size:22px;margin:5px 0 8px}
+.trip-help{font-size:13px;color:var(--muted);margin:0 0 18px}
+.trip-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.trip-fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.trip-fields input,.trip-fields select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;color:var(--ink);font:inherit}
+.budget-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
+.budget-total strong{font-size:30px;color:var(--teal);font-variant-numeric:tabular-nums}
+.trip-reset,.route-open{display:inline-block;margin-top:15px;border:0;border-radius:999px;padding:11px 18px;background:var(--teal);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.route-open{margin-bottom:12px}
+@media(max-width:700px){.trip-tool-grid{grid-template-columns:1fr}.trip-tool-card{padding:20px}.trip-fields{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+ const ids=['budget-transport','budget-admission','budget-food','budget-other'];
+ const total=document.getElementById('budget-total');
+ if(total){
+  const update=()=>{
+   const sum=ids.reduce((n,id)=>{const el=document.getElementById(id);return n+Math.max(0,Number(el?.value)||0)},0);
+   total.textContent='¥'+Math.round(sum).toLocaleString('ja-JP');
+  };
+  ids.forEach(id=>document.getElementById(id)?.addEventListener('input',update));
+  document.getElementById('budget-reset')?.addEventListener('click',()=>{
+   ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=0});update();
+  });
+  update();
+ }
+ const origin=document.getElementById('route-origin');
+ const destination=document.getElementById('route-destination');
+ const mode=document.getElementById('route-mode');
+ const link=document.getElementById('route-open');
+ const updateRoute=()=>{
+  if(!link)return;
+  const o=origin?.value.trim()||'高松駅';
+  const d=destination?.value.trim()||'栗林公園';
+  const m=mode?.value||'transit';
+  link.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+encodeURIComponent(m);
+ };
+ [origin,destination,mode].forEach(el=>el?.addEventListener('input',updateRoute));
+ [origin,destination,mode].forEach(el=>el?.addEventListener('change',updateRoute));
+ updateRoute();
+})();
+</script>
 
 <section class="access wrap" id="access"><div class="access-grid">
 <div><div class="kicker">PLAN YOUR VISIT</div><h2>旅の前に、<br/>アクセスをチェック。</h2><p>高松駅・高松港を中心に、JRやことでん、バス、船などを組み合わせて巡れます。運行状況や時刻表は各交通機関の最新情報をご確認ください。</p></div>

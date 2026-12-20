@@ -41,6 +41,23 @@ footer{background:#102c35;color:white;padding:42px 0}.foot{display:flex;justify-
 
 
 .slideshow-section{padding:45px 0 55px}.slideshow-title{text-align:center;margin-bottom:22px}.slideshow-title h2{font-family:var(--serif);font-size:clamp(26px,4vw,38px);margin:8px 0}.slideshow-title p{color:var(--muted);font-size:13px}.carousel{position:relative;overflow:hidden;border-radius:18px;background:#d9edf6;box-shadow:0 12px 35px rgba(20,45,53,.12);aspect-ratio:16/9;max-height:540px}.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}.slide.active{opacity:1}.slide img{width:100%;height:100%;object-fit:cover;display:block}.slide-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 24px;background:linear-gradient(transparent,rgba(8,30,40,.75));color:white;font-weight:700;letter-spacing:.04em}.slide-btn{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.82);color:#145477;border-radius:50%;width:44px;height:44px;font-size:30px;line-height:1;cursor:pointer}.slide-btn.prev{left:14px}.slide-btn.next{right:14px}.dots{position:absolute;bottom:12px;right:18px;display:flex;gap:8px}.dot{width:9px;height:9px;border:1px solid white;border-radius:50%;padding:0;background:rgba(255,255,255,.4);cursor:pointer}.dot.active{background:#fff}@media(max-width:600px){.carousel{aspect-ratio:4/3}.slide-caption{padding:13px 16px;font-size:13px}.slide-btn{width:36px;height:36px;font-size:25px}}
+
+/* Takamatsu Local Guide: added practical tools */
+.tool-section{padding:76px 0;border-top:1px solid var(--line)}
+.tool-intro{max-width:720px;margin-bottom:28px}.tool-intro h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);font-weight:500;line-height:1.3;margin:10px 0}.tool-intro p{font-size:13px;color:var(--muted)}
+.tool-panel{background:#fff;border:1px solid var(--line);padding:24px}
+.tool-controls{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:20px}
+.tool-input,.tool-select,.tool-number{width:100%;border:1px solid #cbd5cf;background:#fbfcf9;padding:13px 12px;color:var(--ink);font:inherit;font-size:13px;border-radius:0;min-width:0}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{background:#fff;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.tool-card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0}.tool-card p{font-size:12px;color:var(--muted);margin:0}.tool-tags{font-size:10px;color:var(--teal);letter-spacing:.08em;font-weight:700}.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tool-link,.favorite-toggle,.calculate-button{display:inline-block;border:0;background:var(--ink);color:white;padding:10px 13px;font:inherit;font-size:11px;cursor:pointer;text-align:center}.tool-link{background:var(--teal)}.favorite-toggle{background:#e8ece3;color:var(--ink);border:1px solid var(--line)}.favorite-toggle[aria-pressed="true"]{background:#dce8a6}.tool-note{font-size:10px;color:var(--muted);margin-top:17px}
+.favorite-list{display:grid;gap:9px}.favorite-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:#fff;border:1px solid var(--line);font-size:12px}.favorite-row button{border:1px solid var(--line);background:#f5f4ef;padding:7px 10px;color:var(--ink);cursor:pointer;font-size:11px}
+.budget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.budget-field label,.route-field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}.budget-result{margin-top:20px;background:#e8ece3;padding:20px}.budget-result strong{font-family:var(--serif);font-size:32px;font-weight:500}.budget-result p{font-size:12px;margin:4px 0 0;color:var(--muted)}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.route-result{margin-top:18px;padding:18px;background:#e8ece3}.route-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.route-links a{display:inline-block;padding:12px 14px;background:#fff;border:1px solid var(--line);font-size:11px}
+.empty-state{padding:22px;background:#fff;border:1px dashed #b9c6bd;color:var(--muted);font-size:12px}
+@media(max-width:760px){.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 0;gap:8px}.links{display:flex;order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto}.links a{font-size:9px;white-space:nowrap}.menu{display:none}.tool-section{padding:52px 0}.tool-controls,.tool-grid,.budget-grid,.route-grid{grid-template-columns:1fr}.tool-panel{padding:17px}.tool-card{padding:17px}.favorite-row{align-items:flex-start}}
+
 </style>
 <style>
 :root{
@@ -85,7 +102,7 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#">Takamatsu Local Guide<small>高松ローカルガイド</small></a>
-<nav class="links"><a href="#spots">SPOTS</a><a href="#access">ACCESS</a></nav>
+<nav class="links"><a href="#spots">SPOTS</a><a href="#gourmet">GOURMET</a><a href="#favorites">FAVORITES</a><a href="#budget">BUDGET</a><a href="#traffic">ACCESS</a></nav>
 <a class="menu" href="#spots">EXPLORE ↓</a>
 </div></header>
 <main>
@@ -118,6 +135,55 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
       </iframe>
     </div>
     <p class="map-caption">Googleマップをこのページ内で操作できます。</p>
+  </div>
+</section>
+
+
+<section class="tool-section" id="gourmet">
+  <div class="wrap">
+    <div class="tool-intro"><div class="kicker">TAKAMATSU GOURMET</div><h2>高松の味を、探しに行こう。</h2><p>うどんをはじめ、高松で楽しみたい飲食店を検索できます。店名やジャンルで絞り込んで、地図で場所を確認できます。</p></div>
+    <div class="tool-panel">
+      <div class="tool-controls"><input class="tool-input" id="food-search" type="search" placeholder="店名・エリア・料理で検索" aria-label="飲食店を検索"><select class="tool-select" id="food-category" aria-label="ジャンル"><option value="all">すべてのジャンル</option><option value="udon">讃岐うどん</option><option value="local">香川の名物・郷土料理</option><option value="other">その他の飲食店</option></select></div>
+      <div class="tool-grid" id="food-results" aria-live="polite"></div>
+      <p class="tool-note">※掲載店は検索用の参考情報です。営業時間・休業日・メニュー・価格は変更される場合があります。訪問前に各店の最新情報をご確認ください。</p>
+    </div>
+  </div>
+</section>
+<section class="tool-section" id="favorites">
+  <div class="wrap">
+    <div class="tool-intro"><div class="kicker">YOUR TAKAMATSU LIST</div><h2>気になる場所を、保存。</h2><p>観光スポットや飲食店の「お気に入り」ボタンから保存できます。この端末のブラウザに保存されます。</p></div>
+    <div class="tool-panel"><div class="favorite-list" id="favorite-list"><div class="empty-state">まだお気に入りはありません。スポットやお店の「☆ お気に入り」から追加できます。</div></div></div>
+  </div>
+</section>
+<section class="tool-section" id="budget">
+  <div class="wrap">
+    <div class="tool-intro"><div class="kicker">TRIP BUDGET</div><h2>高松観光の予算を計算。</h2><p>交通費・食事代・入場料などを入力すると、旅行全体の概算費用と1人あたりの金額を計算します。</p></div>
+    <div class="tool-panel">
+      <div class="budget-grid">
+        <div class="budget-field"><label for="budget-transport">交通費（1人分・円）</label><input class="tool-number" id="budget-transport" type="number" min="0" step="100" value="500"></div>
+        <div class="budget-field"><label for="budget-meal">食事代（1人分・円）</label><input class="tool-number" id="budget-meal" type="number" min="0" step="100" value="1500"></div>
+        <div class="budget-field"><label for="budget-admission">入場料・体験料（1人分・円）</label><input class="tool-number" id="budget-admission" type="number" min="0" step="100" value="500"></div>
+        <div class="budget-field"><label for="budget-other">その他（全員分・円）</label><input class="tool-number" id="budget-other" type="number" min="0" step="100" value="0"></div>
+        <div class="budget-field"><label for="budget-people">人数</label><input class="tool-number" id="budget-people" type="number" min="1" max="99" step="1" value="1"></div>
+      </div>
+      <div class="budget-result" aria-live="polite"><div class="kicker">ESTIMATED TOTAL</div><strong id="budget-total">¥2,500</strong><p id="budget-per-person">1人あたり：¥2,500</p></div>
+      <p class="tool-note">※入力した金額による概算です。実際の運賃・入場料・飲食代とは異なる場合があります。</p>
+    </div>
+  </div>
+</section>
+<section class="tool-section" id="traffic">
+  <div class="wrap">
+    <div class="tool-intro"><div class="kicker">GETTING AROUND TAKAMATSU</div><h2>高松の移動を、スムーズに。</h2><p>出発地と目的地を入力すると、地図アプリで経路を確認できます。JR・ことでん・バス・船の公式情報もまとめました。</p></div>
+    <div class="tool-panel">
+      <div class="route-grid">
+        <div class="route-field"><label for="route-from">出発地</label><input class="tool-input" id="route-from" value="JR高松駅" placeholder="例：JR高松駅"></div>
+        <div class="route-field"><label for="route-to">目的地</label><input class="tool-input" id="route-to" value="栗林公園" placeholder="例：栗林公園"></div>
+        <div class="route-field"><label for="route-mode">移動方法</label><select class="tool-select" id="route-mode"><option value="transit">公共交通機関</option><option value="driving">車</option><option value="walking">徒歩</option><option value="bicycling">自転車</option></select></div>
+      </div>
+      <div class="route-result"><div class="kicker">ROUTE SEARCH</div><p id="route-summary">JR高松駅 から 栗林公園 までの経路を検索します。</p><a class="tool-link" id="route-search" href="https://www.google.com/maps/dir/?api=1&amp;origin=JR%E9%AB%98%E6%9D%BE%E9%A7%85&amp;destination=%E6%A0%97%E6%9E%97%E5%85%AC%E5%9C%92&amp;travelmode=transit" target="_blank" rel="noopener">地図で経路を検索 ↗</a></div>
+      <div class="route-links"><a href="https://www.jr-shikoku.co.jp/" target="_blank" rel="noopener">JR四国｜列車・時刻表 ↗</a><a href="https://www.kotoden.co.jp/" target="_blank" rel="noopener">ことでん｜電車・バス ↗</a><a href="https://www.kotoden.co.jp/publichtm/bus/rosen/" target="_blank" rel="noopener">ことでんバス｜路線案内 ↗</a><a href="https://www.city.takamatsu.kagawa.jp/" target="_blank" rel="noopener">高松市公式サイト ↗</a></div>
+      <p class="tool-note">※この機能は経路検索サービスへのリンクです。実際の時刻・運賃・運休・乗り場は、出発前に各交通機関の公式情報でご確認ください。</p>
+    </div>
   </div>
 </section>
 
@@ -205,11 +271,69 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
     if (waypoints) url += "&waypoints=" + waypoints;
     document.getElementById("route-map").href = url;
   }
-  document.getElementById("make-plan").addEventListener("click", buildPlan);
-  buildPlan();
+  const oldPlannerButton = document.getElementById("make-plan");
+  if (oldPlannerButton) {
+    oldPlannerButton.addEventListener("click", buildPlan);
+    buildPlan();
+  }
 })();
 </script>
 \n<script>
 (()=>{const box=document.getElementById('photoCarousel');if(!box)return;const slides=[...box.querySelectorAll('.slide')],dots=[...box.querySelectorAll('.dot')];let index=0,timer;function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.forEach((d,i)=>d.classList.toggle('active',i===index));}function restart(){clearInterval(timer);timer=setInterval(()=>show(index+1),4000);}box.querySelector('.prev').addEventListener('click',()=>{show(index-1);restart()});box.querySelector('.next').addEventListener('click',()=>{show(index+1);restart()});dots.forEach(d=>d.addEventListener('click',()=>{show(Number(d.dataset.slide));restart()}));show(0);restart();})();
 </script>
-</body><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div>&gt;</html>
+
+<script>
+(()=>{
+  const $ = id => document.getElementById(id);
+  const restaurants = [
+    {name:'上原屋本店',full:'讃岐うどん 上原屋本店',kind:'udon',area:'栗林エリア',desc:'セルフスタイルの讃岐うどん店。栗林公園周辺の食事候補に。',query:'讃岐うどん 上原屋本店 高松'},
+    {name:'さか枝うどん 本店',full:'さか枝うどん 本店',kind:'udon',area:'番町エリア',desc:'高松中心部で讃岐うどんを味わえるセルフ式のお店。',query:'さか枝うどん 本店 高松'},
+    {name:'うどん本陣 山田家',full:'うどん本陣 山田家 讃岐本店',kind:'udon',area:'牟礼エリア',desc:'歴史ある建物と庭園の雰囲気も楽しめるうどん店。',query:'うどん本陣 山田家 讃岐本店'},
+    {name:'うどん棒 高松本店',full:'うどん棒 高松本店',kind:'udon',area:'中心市街地',desc:'高松中心部で讃岐うどんを楽しめるお店。',query:'うどん棒 高松本店'},
+    {name:'麺処 綿谷 高松店',full:'麺処 綿谷 高松店',kind:'udon',area:'南新町エリア',desc:'ボリュームのあるうどんメニューで知られるお店。',query:'麺処 綿谷 高松店'},
+    {name:'わら家',full:'ざいごうどん本家 わら家',kind:'udon',area:'屋島エリア',desc:'古民家風の建物で釜あげうどんを味わえるお店。',query:'ざいごうどん本家 わら家 高松'},
+    {name:'一鶴 高松店',full:'骨付鳥 一鶴 高松店',kind:'local',area:'中心市街地',desc:'香川名物・骨付鳥を味わえる飲食店。',query:'骨付鳥 一鶴 高松店'},
+    {name:'川福 本店',full:'川福 本店',kind:'udon',area:'中心市街地',desc:'高松中心部にある讃岐うどんのお店。',query:'川福 本店 高松'}
+  ];
+  const favKey='takamatsuLocalGuideFavoritesV1';
+  let favorites=[];
+  try{favorites=JSON.parse(localStorage.getItem(favKey)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
+  const save=()=>{try{localStorage.setItem(favKey,JSON.stringify(favorites));}catch(e){}};
+  const slug=t=>String(t).normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase();
+  const isFav=id=>favorites.some(x=>x.id===id);
+  const toggle=(item)=>{if(isFav(item.id))favorites=favorites.filter(x=>x.id!==item.id);else favorites.push(item);save();renderFavorites();updateFavoriteButtons();};
+  function addFavoriteButtons(){
+    document.querySelectorAll('.place-card .spot-body').forEach(body=>{
+      if(body.querySelector('.favorite-toggle'))return;
+      const title=body.querySelector('h3');if(!title)return;
+      const name=title.textContent.trim();const item={id:'spot-'+slug(name),name,query:name+' 高松市',type:'観光スポット'};
+      const btn=document.createElement('button');btn.className='favorite-toggle';btn.type='button';btn.dataset.favoriteId=item.id;btn.textContent='☆ お気に入り';btn.setAttribute('aria-pressed','false');
+      btn.addEventListener('click',()=>toggle(item));
+      const actions=document.createElement('div');actions.className='tool-actions';actions.append(btn);body.append(actions);
+    });
+  }
+  function updateFavoriteButtons(){
+    document.querySelectorAll('[data-favorite-id]').forEach(btn=>{const active=isFav(btn.dataset.favoriteId);btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'★ 保存済み':'☆ お気に入り';});
+  }
+  function renderFavorites(){
+    const box=$('favorite-list');if(!box)return;box.replaceChildren();
+    if(!favorites.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='まだお気に入りはありません。スポットやお店の「☆ お気に入り」から追加できます。';box.append(empty);return;}
+    favorites.forEach(item=>{const row=document.createElement('div');row.className='favorite-row';const name=document.createElement('span');name.textContent=(item.type||'スポット')+'｜'+item.name;const actions=document.createElement('div');actions.className='tool-actions';const map=document.createElement('a');map.className='tool-link';map.target='_blank';map.rel='noopener';map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.query||item.name);map.textContent='地図';const del=document.createElement('button');del.type='button';del.textContent='削除';del.addEventListener('click',()=>{favorites=favorites.filter(x=>x.id!==item.id);save();renderFavorites();updateFavoriteButtons();});actions.append(map,del);row.append(name,actions);box.append(row);});
+  }
+  function renderFood(){
+    const box=$('food-results');if(!box)return;const q=($('food-search')?.value||'').trim().toLowerCase();const cat=$('food-category')?.value||'all';box.replaceChildren();
+    const matches=restaurants.filter(r=>(cat==='all'||r.kind===cat)&&[r.name,r.full,r.area,r.desc].join(' ').toLowerCase().includes(q));
+    if(!matches.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='該当するお店がありません。別のキーワードで検索してください。';box.append(empty);return;}
+    matches.forEach(r=>{const card=document.createElement('article');card.className='tool-card';const tag=document.createElement('div');tag.className='tool-tags';tag.textContent=(r.kind==='udon'?'SANUKI UDON':'KAGAWA LOCAL FOOD')+' · '+r.area;const h=document.createElement('h3');h.textContent=r.full;const p=document.createElement('p');p.textContent=r.desc;const actions=document.createElement('div');actions.className='tool-actions';const map=document.createElement('a');map.className='tool-link';map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.query);map.target='_blank';map.rel='noopener';map.textContent='地図・店舗情報 ↗';const fav=document.createElement('button');fav.className='favorite-toggle';fav.type='button';fav.dataset.favoriteId='food-'+slug(r.full);fav.setAttribute('aria-pressed',String(isFav(fav.dataset.favoriteId)));fav.textContent=isFav(fav.dataset.favoriteId)?'★ 保存済み':'☆ お気に入り';fav.addEventListener('click',()=>toggle({id:'food-'+slug(r.full),name:r.full,query:r.query,type:'飲食店'}));actions.append(map,fav);card.append(tag,h,p,actions);box.append(card);});
+  }
+  $('food-search')?.addEventListener('input',renderFood);$('food-category')?.addEventListener('change',renderFood);
+  function yen(n){return '¥'+Math.round(n).toLocaleString('ja-JP');}
+  function calcBudget(){const transport=Math.max(0,Number($('budget-transport')?.value)||0),meal=Math.max(0,Number($('budget-meal')?.value)||0),admission=Math.max(0,Number($('budget-admission')?.value)||0),other=Math.max(0,Number($('budget-other')?.value)||0),people=Math.max(1,Math.min(99,Math.floor(Number($('budget-people')?.value)||1)));const total=(transport+meal+admission)*people+other;if($('budget-total'))$('budget-total').textContent=yen(total);if($('budget-per-person'))$('budget-per-person').textContent=people+'人で計算・1人あたり：'+yen(total/people);}
+  ['budget-transport','budget-meal','budget-admission','budget-other','budget-people'].forEach(id=>$(id)?.addEventListener('input',calcBudget));
+  function updateRoute(){const from=($('route-from')?.value||'').trim(),to=($('route-to')?.value||'').trim(),mode=$('route-mode')?.value||'transit';const a=encodeURIComponent(from),b=encodeURIComponent(to);const url='https://www.google.com/maps/dir/?api=1&origin='+a+'&destination='+b+'&travelmode='+mode;const link=$('route-search');if(link)link.href=url;if($('route-summary'))$('route-summary').textContent=(from||'出発地未入力')+' から '+(to||'目的地未入力')+' までの経路を検索します。';}
+  ['route-from','route-to','route-mode'].forEach(id=>$(id)?.addEventListener('input',updateRoute));$('route-mode')?.addEventListener('change',updateRoute);
+  addFavoriteButtons();renderFood();renderFavorites();updateFavoriteButtons();calcBudget();updateRoute();
+})();
+</script>
+
+</body></html>

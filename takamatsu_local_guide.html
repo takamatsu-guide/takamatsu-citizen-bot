@@ -58,6 +58,19 @@ footer{background:#102c35;color:white;padding:42px 0}.foot{display:flex;justify-
 @media(max-width:760px){.restaurant-tools{grid-template-columns:1fr 1fr}.restaurant-tools input{grid-column:1/-1}.restaurant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.restaurant-card{padding:13px}}
 @media(max-width:480px){.restaurant-grid{grid-template-columns:1fr}.restaurant-meta{align-items:flex-start;flex-direction:column}}
 
+
+/* Takamatsu weather panel */
+.weather-section{padding:64px 0;background:var(--soft,#f3f8f2)}
+.weather-panel{background:#fff;border:1px solid rgba(30,90,60,.12);border-radius:22px;padding:24px;box-shadow:0 12px 32px rgba(25,70,45,.06)}
+.weather-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.weather-top h3{margin:0;font-size:1.25rem;color:var(--ink,#183b2b)}
+.weather-refresh{border:1px solid #cbded0;background:#f5faf6;color:#24583b;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.weather-current{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:22px}
+.weather-now-main{display:flex;align-items:center;gap:16px}.weather-icon{font-size:54px;line-height:1}.weather-temp{font-size:clamp(2.5rem,7vw,4rem);font-weight:800;letter-spacing:-.05em;color:#214c35}.weather-desc{font-size:1rem;font-weight:700;color:#315c43}
+.weather-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.weather-stat{background:#f3f8f3;border-radius:13px;padding:12px}.weather-stat span{display:block;color:#64766a;font-size:.78rem}.weather-stat strong{display:block;color:#234b35;font-size:1.05rem;margin-top:3px}
+.weather-forecast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}.weather-day{background:#f5f9f5;border-radius:14px;padding:14px 8px;text-align:center}.weather-day b,.weather-day span{display:block}.weather-day .day-icon{font-size:27px;margin:7px 0}.weather-day small{color:#65766a}.weather-day .temps{font-weight:700;color:#234b35;margin-top:6px}.weather-note{font-size:.78rem;color:#718076;margin:16px 0 0}.weather-status{font-size:.9rem;color:#52675a;margin-top:14px}
+@media(max-width:620px){.weather-section{padding:42px 0}.weather-panel{padding:18px}.weather-current{grid-template-columns:1fr}.weather-forecast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <style>
 :root{
@@ -135,6 +148,33 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
   <div class="restaurant-more-wrap"><button type="button" id="restaurant-load-more" class="restaurant-more">続きを見る（＋12店舗）</button></div>
   <p style="font-size:11px;color:var(--muted);margin-top:18px">※ 掲載は店舗の推薦・評価を意味しません。今回追加した候補の一部は、店名のみ公開一覧から収録しており、住所・営業状況は未確認です。地図検索で場所を確認してください。閉店・移転・店名変更の可能性があります。</p>
   <p style="font-size:11px;color:var(--muted)">情報源：<a href="https://www.mapion.co.jp/phonebook/M51006/37201/" target="_blank" rel="noopener" style="text-decoration:underline">Mapion 高松市の飲食店一覧</a> ／ <a href="https://takamatsu.jp.net/member.html" target="_blank" rel="noopener" style="text-decoration:underline">高松飲食業組合 組合員リスト</a> ／ <a href="https://www.maripla.jp/en/shop" target="_blank" rel="noopener" style="text-decoration:underline">マリタイムプラザ高松 ショップ一覧</a> ／ <a href="https://www.izumi.jp/tenpo/takamatsu/shop" target="_blank" rel="noopener" style="text-decoration:underline">ゆめタウン高松 ショップ一覧</a></p>
+ </div>
+</section>
+
+
+<section class="weather-section" id="takamatsu-weather">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">TAKAMATSU WEATHER</div><h2>今日の高松、どんな天気？</h2></div>
+   <p>お出かけ前に、天気と気温をチェック。</p>
+  </div>
+  <div class="weather-panel">
+   <div class="weather-top"><h3>📍 香川県高松市</h3><button type="button" class="weather-refresh" id="weather-refresh">↻ 天気を更新</button></div>
+   <div id="weather-status" class="weather-status" role="status" aria-live="polite">天気情報を取得しています…</div>
+   <div id="weather-content" hidden>
+    <div class="weather-current">
+     <div class="weather-now-main"><div class="weather-icon" id="weather-icon">☀️</div><div><div class="weather-temp" id="weather-temp">--°</div><div class="weather-desc" id="weather-desc">--</div><small id="weather-feels">体感 --°</small></div></div>
+     <div class="weather-stats">
+      <div class="weather-stat"><span>湿度</span><strong id="weather-humidity">--%</strong></div>
+      <div class="weather-stat"><span>風速</span><strong id="weather-wind">-- km/h</strong></div>
+      <div class="weather-stat"><span>降水量</span><strong id="weather-rain">-- mm</strong></div>
+      <div class="weather-stat"><span>今日の降水確率</span><strong id="weather-rain-chance">--%</strong></div>
+     </div>
+    </div>
+    <div class="weather-forecast" id="weather-forecast"></div>
+   </div>
+   <p class="weather-note">※ Open-Meteoの気象データを使用しています。予報は目安です。警報・注意報や最新情報は気象庁で確認してください。</p>
+  </div>
  </div>
 </section>
 
@@ -379,6 +419,34 @@ header{background:rgba(240,250,255,.94);border-bottom-color:rgba(23,61,80,.14)}
  function resetVisible(){visibleLimit=pageSize;render();}
  if(more)more.addEventListener('click',()=>{visibleLimit+=pageSize;render();});
  search.addEventListener('input',resetVisible);category.addEventListener('change',resetVisible);sort.addEventListener('change',resetVisible);render();
+})();
+</script>
+
+
+<script>
+(() => {
+ const status=document.getElementById('weather-status');
+ const content=document.getElementById('weather-content');
+ const refresh=document.getElementById('weather-refresh');
+ if(!status||!content||!refresh)return;
+ const codes={0:['快晴','☀️'],1:['おおむね晴れ','🌤️'],2:['一部くもり','⛅'],3:['くもり','☁️'],45:['霧','🌫️'],48:['着氷性の霧','🌫️'],51:['弱い霧雨','🌦️'],53:['霧雨','🌦️'],55:['強い霧雨','🌧️'],56:['弱い凍雨','🌧️'],57:['強い凍雨','🌧️'],61:['弱い雨','🌦️'],63:['雨','🌧️'],65:['強い雨','🌧️'],66:['弱い凍雨','🌧️'],67:['強い凍雨','🌧️'],71:['弱い雪','🌨️'],73:['雪','❄️'],75:['大雪','❄️'],77:['雪あられ','🌨️'],80:['にわか雨','🌦️'],81:['強いにわか雨','🌧️'],82:['激しいにわか雨','⛈️'],85:['にわか雪','🌨️'],86:['強いにわか雪','❄️'],95:['雷雨','⛈️'],96:['ひょうを伴う雷雨','⛈️'],99:['激しい雷雨','⛈️']};
+ const getWeather=c=>codes[c]||['天気情報','🌤️'];
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ const dayLabel=(date,index)=>index===0?'今日':new Intl.DateTimeFormat('ja-JP',{weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date(date+'T12:00:00+09:00'));
+ async function load(){
+  refresh.disabled=true;status.hidden=false;status.textContent='天気情報を取得しています…';
+  try{
+   const url='https://api.open-meteo.com/v1/forecast?latitude=34.3428&longitude=134.0466&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=4';
+   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('weather fetch failed');
+   const data=await response.json();const c=data.current,d=data.daily;const [desc,icon]=getWeather(c.weather_code);
+   put('weather-icon',icon);put('weather-temp',Math.round(c.temperature_2m)+'°');put('weather-desc',desc);put('weather-feels','体感 '+Math.round(c.apparent_temperature)+'°');put('weather-humidity',Math.round(c.relative_humidity_2m)+'%');put('weather-wind',Math.round(c.wind_speed_10m)+' km/h');put('weather-rain',Number(c.precipitation).toFixed(1)+' mm');put('weather-rain-chance',(d.precipitation_probability_max?.[0]??'--')+'%');
+   const forecast=document.getElementById('weather-forecast');forecast.replaceChildren();
+   d.time.forEach((date,i)=>{const [label,emoji]=getWeather(d.weather_code[i]);const card=document.createElement('div');card.className='weather-day';const day=document.createElement('b');day.textContent=dayLabel(date,i);const small=document.createElement('small');small.textContent=label;const ico=document.createElement('div');ico.className='day-icon';ico.textContent=emoji;const temps=document.createElement('div');temps.className='temps';temps.textContent=Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°';const rain=document.createElement('small');rain.textContent='☂ '+(d.precipitation_probability_max?.[i]??'--')+'%';card.append(day,ico,small,temps,rain);forecast.appendChild(card)});
+   content.hidden=false;status.hidden=true;
+  }catch(e){content.hidden=true;status.textContent='天気情報を取得できませんでした。通信環境を確認して、もう一度お試しください。';}
+  finally{refresh.disabled=false;}
+ }
+ refresh.addEventListener('click',load);load();
 })();
 </script>
 
